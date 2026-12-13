@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@source "../../../apps/web/src";
+@source "./";
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-rail: var(--rail);
+  --color-border: var(--border);
+  --color-primary: #6446dc;
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+}
+:root {
+  color-scheme: dark;
+  --background: #20212b;
+  --foreground: #f5f5fc;
+  --muted: #afb2c8;
+  --panel: #191a23;
+  --rail: #12131b;
+  --border: #383947;
+  --accent: #b6a6ff;
+  --danger: #ff969c;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #222239;
+    --muted: #595d74;
+    --panel: #f6f6fc;
+    --rail: #ebebf6;
+    --border: #dcddeb;
+    --accent: #593bc9;
+    --danger: #b31e37;
+  }
+}
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground text-sm antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+  button:enabled,
+  a {
+    cursor: pointer;
+  }
+  h1 {
+    @apply text-2xl tracking-tight font-bold;
+  }
+  form {
+    @apply grid gap-5;
+  }
+  label {
+    @apply grid gap-2 font-medium;
+  }
+  [role="alert"] {
+    @apply text-danger;
+  }
+}

@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
@@ -8,6 +9,7 @@ const cloudflareTarget = process.env.TARGET === "cloudflare";
 
 export default defineConfig({
   plugins: [
+    tailwindcss(),
     cloudflareTarget &&
       cloudflare({
         viteEnvironment: { name: "ssr" },

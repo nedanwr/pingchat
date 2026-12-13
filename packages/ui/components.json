@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "../../packages/ui/src/styles.css",
+    "baseColor": "slate",
+    "cssVariables": true
+  },
+  "aliases": {
+    "components": "@pingchat/ui/components",
+    "ui": "@pingchat/ui/components/ui",
+    "utils": "@pingchat/ui",
+    "lib": "@pingchat/ui/lib",
+    "hooks": "@pingchat/ui/hooks"
+  },
+  "iconLibrary": "lucide"
+}
