@@ -1,0 +1,22 @@
+import { cloudflare } from "@cloudflare/vite-plugin";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+
+// TARGET=cloudflare builds a Worker; otherwise a Node server run by srvx.
+const cloudflareTarget = process.env.TARGET === "cloudflare";
+
+export default defineConfig({
+  plugins: [
+    cloudflareTarget &&
+      cloudflare({
+        viteEnvironment: { name: "ssr" },
+        configPath: "../../deploy/cloudflare/wrangler.jsonc",
+      }),
+    tanstackStart(),
+    viteReact(),
+  ],
+  // The Node build bundles all dependencies so the Docker image needs no
+  // node_modules.
+  ssr: { noExternal: cloudflareTarget ? ["@convex-dev/better-auth"] : true },
+});

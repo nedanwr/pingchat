@@ -1,0 +1,37 @@
+{
+  "name": "@pingchat/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --port 3000",
+    "build": "vite build",
+    "build:cloudflare": "TARGET=cloudflare vite build",
+    "start": "srvx serve --prod --entry dist/server/server.js --static ../client",
+    "deploy:cloudflare": "pnpm build:cloudflare && wrangler deploy",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@convex-dev/better-auth": "0.13.1",
+    "@convex-dev/react-query": "0.1.0",
+    "@pingchat/convex": "workspace:*",
+    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-router-ssr-query": "1.167.3",
+    "@tanstack/react-start": "1.170.1",
+    "better-auth": "1.7.30",
+    "convex": "1.51.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "srvx": "1.0.10"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.72.2",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "wrangler": "4.173.1"
+  }
+}
