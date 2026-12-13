@@ -100,6 +100,8 @@ To upgrade, run `docker compose up -d --build`. It redeploys the functions on ev
 
 ## Hosted: Cloudflare Workers + Convex Cloud
 
+> **To do:** the real Workers deploy hasn't been done yet, so sign-up, email verification and login haven't been checked against it. Only `pnpm build:cloudflare`, `wrangler deploy --dry-run` and a local workerd preview have been tested.
+
 1. **Convex production deployment.** In the Convex dashboard, open the project's production deployment and create a deploy key. Then set the backend variables on it:
 
    ```sh
