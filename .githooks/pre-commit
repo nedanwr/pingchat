@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lint and format-check the whole repo; any failure blocks the commit.
+pnpm exec oxlint --deny-warnings && pnpm exec oxfmt --check
