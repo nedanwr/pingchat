@@ -54,6 +54,14 @@ pnpm dev                                        # convex dev + vite on :3000
 
 Convex Cloud sends the mail, so `SMTP_URL` has to be reachable from the internet. A Mailpit on localhost won't work here. For testing, an [Ethereal](https://ethereal.email) account works: it catches mail without delivering it.
 
+To run the Node production build locally against the dev deployment:
+
+```sh
+cd apps/web
+pnpm build
+pnpm start:local   # like `pnpm start`, but loads .env.local; serves on :3000
+```
+
 Before pushing:
 
 ```sh
