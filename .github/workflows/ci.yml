@@ -19,6 +19,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
         env:
           VITE_CONVEX_URL: https://example.convex.cloud
