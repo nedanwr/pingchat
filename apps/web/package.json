@@ -7,6 +7,7 @@
     "build": "vite build",
     "build:cloudflare": "TARGET=cloudflare vite build",
     "start": "srvx serve --prod --entry dist/server/server.js --static ../client",
+    "start:local": "node --env-file=.env.local node_modules/srvx/bin/srvx.mjs serve --prod --entry dist/server/server.js --static ../client",
     "deploy:cloudflare": "pnpm build:cloudflare && wrangler deploy",
     "typecheck": "tsc"
   },
