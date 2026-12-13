@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
 
 jobs:
@@ -57,7 +57,7 @@ jobs:
 
   deploy-hosted:
     needs: check
-    if: github.event_name == 'push' && vars.HOSTED_DEPLOY == 'true'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.HOSTED_DEPLOY == 'true'
     runs-on: ubuntu-latest
     env:
       CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
