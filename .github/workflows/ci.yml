@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm typecheck
+      - run: pnpm build
+        env:
+          VITE_CONVEX_URL: https://example.convex.cloud
+      - run: pnpm --filter @pingchat/web build:cloudflare && pnpm --filter @pingchat/web exec wrangler deploy --dry-run
+        env:
+          VITE_CONVEX_URL: https://example.convex.cloud
+
+  docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/docker
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Configure
+        run: |
+          cp .env.example .env
+          sed -i "s#^INSTANCE_SECRET=#INSTANCE_SECRET=$(openssl rand -hex 32)#" .env
+          sed -i "s#^BETTER_AUTH_SECRET=#BETTER_AUTH_SECRET=$(openssl rand -base64 32)#" .env
+          sed -i "s#^SMTP_URL=.*#SMTP_URL=smtp://mailpit:1025#" .env
+          docker compose --profile mailpit up -d --wait backend mailpit
+          key=$(docker compose exec backend ./generate_admin_key.sh | tail -1)
+          sed -i "s#^CONVEX_SELF_HOSTED_ADMIN_KEY=.*#CONVEX_SELF_HOSTED_ADMIN_KEY=$key#" .env
+      - run: docker compose --profile mailpit up -d --build --wait web
+      - name: Smoke test
+        run: |
+          curl -sf localhost:3000/ | grep -q PingChat
+          curl -sf localhost:3000/api/auth/get-session
+          curl -sf -X POST localhost:3000/api/auth/sign-up/email \
+            -H 'Content-Type: application/json' -H 'Origin: http://localhost:3000' \
+            -d '{"name":"CI","email":"ci@example.com","password":"correct-horse-battery"}'
+          sleep 3
+          curl -sf localhost:8025/api/v1/messages | grep -q ci@example.com
+      - if: failure()
+        run: docker compose logs
+
+  deploy-hosted:
+    needs: check
+    if: github.event_name == 'push' && vars.HOSTED_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    env:
+      CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      VITE_CONVEX_URL: ${{ vars.CONVEX_URL }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @pingchat/convex exec convex deploy
+      - run: pnpm --filter @pingchat/web build:cloudflare
+      - run: >
+          pnpm --filter @pingchat/web exec wrangler deploy
+          --var CONVEX_URL:${{ vars.CONVEX_URL }}
+          --var CONVEX_SITE_URL:${{ vars.CONVEX_SITE_URL }}
+      - name: Smoke test
+        run: |
+          curl -sf ${{ vars.WEB_URL }}/ | grep -q PingChat
+          curl -sf ${{ vars.WEB_URL }}/api/auth/get-session
