@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.output/
+.turbo/
+.wrangler/
+.tanstack/
+*.tsbuildinfo
+.DS_Store
+
+.env
+.env.*
+!.env.example
+.dev.vars
