@@ -130,3 +130,9 @@ To upgrade, run `docker compose up -d --build`. It redeploys the functions on ev
 
    - Secrets: `CONVEX_DEPLOY_KEY`, `CLOUDFLARE_API_TOKEN`.
    - Variables: `CONVEX_URL`, `CONVEX_SITE_URL`, `WEB_URL`.
+
+## CLA bot
+
+`.github/workflows/cla.yml` stores signatures in `signatures/cla.json` on the `cla-signatures` branch. A repository ruleset blocks deleting and force-pushing that branch.
+
+> **To do:** the signing path is untested pending a second GitHub account. Only an allowlisted author has been checked. To test it, open a pull request into `main` from a non-allowlisted account, comment `I have read the CLA Document and I hereby sign the CLA`, and check that the bot commits the signature to `cla-signatures` and the `cla` check turns green.
