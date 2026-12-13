@@ -7,7 +7,7 @@ import { defineConfig } from "vite";
 // TARGET=cloudflare builds a Worker; otherwise a Node server run by srvx.
 const cloudflareTarget = process.env.TARGET === "cloudflare";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [
     tailwindcss(),
     cloudflareTarget &&
@@ -20,5 +20,7 @@ export default defineConfig({
   ],
   // The Node build bundles all dependencies so the Docker image needs no
   // node_modules.
-  ssr: { noExternal: cloudflareTarget ? ["@convex-dev/better-auth"] : true },
-});
+  ssr: {
+    noExternal: !cloudflareTarget && command === "build" ? true : ["@convex-dev/better-auth"],
+  },
+}));
