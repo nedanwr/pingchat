@@ -12,7 +12,7 @@ You only need to sign once. Comment `recheck` if the bot doesn't pick up your si
 
 ## Development
 
-Setup is described in [docs/SETUP.md](docs/SETUP.md). Before pushing, make sure these pass:
+Setup docs are coming soon. Before pushing, make sure these pass:
 
 ```sh
 pnpm lint
