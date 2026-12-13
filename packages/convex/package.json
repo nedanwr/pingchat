@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "convex dev",
+    "test": "vitest run",
     "typecheck": "tsc -p convex"
   },
   "dependencies": {
@@ -16,8 +17,12 @@
     "nodemailer": "10.6.6"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "5.0.0",
     "@types/node": "26.6.12",
     "@types/nodemailer": "8.0.2",
-    "typescript": "7.0.2"
+    "convex-test": "0.0.76",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
   }
 }

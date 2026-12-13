@@ -62,10 +62,12 @@ pnpm build
 pnpm start:local   # like `pnpm start`, but loads .env.local; serves on :3000
 ```
 
+`pnpm test` runs the Convex function tests (Vitest with `convex-test`) against an in-memory backend; it needs no deployment.
+
 Before pushing:
 
 ```sh
-pnpm lint && pnpm format:check && pnpm typecheck && pnpm build
+pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build
 ```
 
 ## Self-hosted: Docker Compose

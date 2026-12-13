@@ -18,6 +18,7 @@ Setup is described in [docs/SETUP.md](docs/SETUP.md). Before pushing, make sure 
 pnpm lint
 pnpm format:check
 pnpm typecheck
+pnpm test
 pnpm build
 ```
 
