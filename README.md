@@ -17,11 +17,11 @@ Pre-alpha. The foundation is in place (monorepo, Convex backend, web app, email 
 
 ## Self-hosting
 
-PingChat ships a Docker Compose bundle with a self-hosted Convex backend, the web app and SMTP-based email. Setup docs are coming soon.
+PingChat ships a Docker Compose bundle with a self-hosted Convex backend, the web app and SMTP-based email. See [docs/SETUP.md](docs/SETUP.md).
 
 ## Development
 
-Setup docs are coming soon. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+See [docs/SETUP.md](docs/SETUP.md) for local development and both deployment targets, and [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
