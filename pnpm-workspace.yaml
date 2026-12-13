@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+
+engineStrict: true
+savePrefix: ""
+allowBuilds:
+  esbuild: true
+  workerd: true
+permissions:
+  "@tanstack/react-router":
+    skills: false
+  "@tanstack/react-start":
+    skills: false
