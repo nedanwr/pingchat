@@ -1,0 +1,23 @@
+{
+  "name": "@pingchat/convex",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api": "./convex/_generated/api.js"
+  },
+  "scripts": {
+    "dev": "convex dev",
+    "typecheck": "tsc -p convex"
+  },
+  "dependencies": {
+    "@convex-dev/better-auth": "0.13.1",
+    "better-auth": "1.7.30",
+    "convex": "1.51.2",
+    "nodemailer": "10.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "typescript": "7.0.2"
+  }
+}
