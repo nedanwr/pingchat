@@ -1,0 +1,77 @@
+name: pingchat
+
+services:
+  backend:
+    image: ghcr.io/convex/convex-backend:17e3bda173888c344348b785d8bc454a6c6e96c4
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    ports:
+      - "${CONVEX_PORT:-3210}:3210"
+    volumes:
+      - convex-data:/convex/data
+    environment:
+      INSTANCE_SECRET: ${INSTANCE_SECRET:?set INSTANCE_SECRET in .env}
+      CONVEX_CLOUD_ORIGIN: ${CONVEX_PUBLIC_URL}
+      # Auth JWT issuer; the backend fetches its own JWKS from here.
+      CONVEX_SITE_ORIGIN: http://127.0.0.1:3211
+      DISABLE_BEACON: "true"
+    healthcheck:
+      test: curl -f http://localhost:3210/version
+      interval: 5s
+      start_period: 10s
+
+  dashboard:
+    image: ghcr.io/convex/convex-dashboard:17e3bda173888c344348b785d8bc454a6c6e96c4
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    ports:
+      - "${DASHBOARD_PORT:-6791}:6791"
+    environment:
+      NEXT_PUBLIC_DEPLOYMENT_URL: ${CONVEX_PUBLIC_URL}
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  convex-deploy:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      target: convex-deploy
+      args:
+        VITE_CONVEX_URL: ${CONVEX_PUBLIC_URL}
+    environment:
+      CONVEX_SELF_HOSTED_URL: http://backend:3210
+      CONVEX_SELF_HOSTED_ADMIN_KEY: ${CONVEX_SELF_HOSTED_ADMIN_KEY}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET in .env}
+      SITE_URL: ${SITE_URL}
+      SMTP_URL: ${SMTP_URL}
+      EMAIL_FROM: ${EMAIL_FROM}
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      target: web
+      args:
+        VITE_CONVEX_URL: ${CONVEX_PUBLIC_URL}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      CONVEX_URL: http://backend:3210
+      CONVEX_SITE_URL: http://backend:3211
+    depends_on:
+      convex-deploy:
+        condition: service_completed_successfully
+
+  # Local SMTP catcher for testing: docker compose --profile mailpit up
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    profiles: [mailpit]
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+
+volumes:
+  convex-data:
