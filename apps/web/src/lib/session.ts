@@ -1,4 +1,4 @@
-export function inviteSearch(search: Record<string, unknown>) {
+export function inviteSearch(search: Record<string, unknown>): { invite?: string } {
   const { invite } = search;
   return { invite: typeof invite === "string" && /^[\w-]{16}$/.test(invite) ? invite : undefined };
 }
